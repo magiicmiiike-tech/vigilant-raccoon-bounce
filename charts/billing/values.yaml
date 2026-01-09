@@ -1,0 +1,20 @@
+replicaCount: 2
+image:
+  repository: dukat/billing
+  tag: latest
+service:
+  type: ClusterIP
+  port: 3001
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+livenessProbe:
+  path: /health
+  port: 3001
+readinessProbe:
+  path: /health
+  port: 3001
