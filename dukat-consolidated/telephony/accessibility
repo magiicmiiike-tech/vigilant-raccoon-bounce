@@ -1,0 +1,6 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+python-librosa==0.10.1
+twilio==8.1.0
+livekit-server-sdk==1.2.0
+# Additional dependencies for TTY decoding (if needed)

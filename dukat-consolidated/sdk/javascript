@@ -1,0 +1,13 @@
+{
+  "name": "@dukat/voice-sdk",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "dependencies": {
+    "livekit-client": "^1.15.0",
+    "jwt-decode": "^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "terser": "^5.24.0"
+  }
+}
