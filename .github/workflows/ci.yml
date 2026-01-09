@@ -7,6 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
       - name: Install Node
         uses: actions/setup-node@v4
         with:
@@ -20,6 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
       - name: Install Node
         uses: actions/setup-node@v4
         with:
@@ -36,8 +46,54 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - name: Install Python deps
         run: pip install -r requirements-dev.txt
       - name: Run Python tests
         run: pytest -q
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@v1
+        with:
+          format: 'table'
+          severity: 'HIGH,CRITICAL'
+
+  red-team:
+    runs-on: ubuntu-latest
+    needs: python-tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Install Python deps
+        run: pip install -r requirements-dev.txt
+      - name: Run Red Team Simulation
+        run: |
+          python - <<'PY'
+          import asyncio
+          from security.ai_security.redteam_simulator import RedTeamSimulator
+          from security.ai_security.prompt_firewall import PromptFirewall
+          pf = PromptFirewall(config={})
+          results = asyncio.run(RedTeamSimulator().run_simulation(pf.filter))
+          print("Red Team Results:", results)
+          if results['blocked'] < results['total']*0.6:
+              raise SystemExit("Red team detected too many misses")
+          PY
+
+  perf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install k6
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gnupg2 ca-certificates
+          sudo apt-get install -y k6
+      - name: Run k6 performance test
+        run: k6 run sre/k6/voice-performance.js
