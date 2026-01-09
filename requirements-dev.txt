@@ -4,3 +4,7 @@ guardrails
 openai
 qdrant-client
 redis
+fastapi
+prometheus-client
+uvicorn
+structlog
