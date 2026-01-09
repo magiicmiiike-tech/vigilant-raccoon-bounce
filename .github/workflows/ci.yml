@@ -56,11 +56,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Trivy vulnerability scan
-        uses: aquasecurity/trivy-action@v1
-        with:
-          format: 'table'
-          severity: 'HIGH,CRITICAL'
+      - name: Run Trivy filesystem scan (docker)
+        run: |
+          # Use Trivy docker image to scan the repository filesystem for vulnerabilities
+          docker run --rm -v "${{ github.workspace }}:/workspace" -w /workspace aquasec/trivy:0.39.1 fs --severity HIGH,CRITICAL --format table .
+
+  integration:
+    runs-on: ubuntu-latest
+    needs: [test, python-tests]
+    services: {}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Compose
+        run: |
+          sudo apt-get update && sudo apt-get install -y docker-compose
+      - name: Start services with docker-compose
+        run: |
+          docker-compose -f docker-compose.dev.yml up -d --build
+          # Give services a few seconds to start
+          sleep 6
+      - name: Run integration tests
+        run: pytest tests/integration -q
+      - name: Tear down
+        if: always()
+        run: docker-compose -f docker-compose.dev.yml down
 
   red-team:
     runs-on: ubuntu-latest
