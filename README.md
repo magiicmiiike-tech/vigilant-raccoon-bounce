@@ -14,3 +14,20 @@ Quickstart (local dev):
 - Use the infra playbook in `/docs/EXECUTIVE_PLAYBOOK.md` to bootstrap resources.
 
 This is the initial consolidation checkpoint — many services are stubs or copies of originals; next steps add tests, integrate CI for deployments, and complete missing modules (external secrets, model registry, production TTS/ASR wiring).
+
+## Secrets & CI (when ready)
+
+- We do not store secrets in the repository. Use a secrets backend (AWS Secrets Manager or HashiCorp Vault) and ExternalSecrets to inject values into Kubernetes.
+- To add pipeline secrets for GitHub Actions, add the following repository secrets via Settings → Secrets → Actions:
+  - AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY (for Terraform apply)
+  - TF_STATE_S3_BUCKET and TF_STATE_S3_KEY (for remote TF state, if applicable)
+  - DOCKERHUB_USERNAME, DOCKERHUB_TOKEN (if using DockerHub for images)
+  - STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET (for billing service)
+  - TWILIO_AUTH_TOKEN, ELEVENLABS_API_KEY, OPENAI_API_KEY
+- CI note: the `python-tests` job uses `requirements-dev.txt` and runs `pytest` — ensure `pytest` and `pytest-asyncio` are available in the selected Python environment.
+- Secure procedures:
+  1. Create the secrets in your secrets backend and map them with ExternalSecrets CRs located under `infrastructure/kubernetes/external-secrets/`.
+  2. Do not commit plaintext secrets or credentials to git. Use `sops` + KMS to encrypt any values that must live with IaC.
+  3. Consider enabling branch protection (require PRs, status checks) and restrict who can push to `main`/`production` branches.
+
+If you'd like, I can create a GitHub repo for this consolidation and add recommended Actions secrets; provide a GitHub PAT (repo + workflow scopes) or an existing remote URL and I will push and open a draft PR.

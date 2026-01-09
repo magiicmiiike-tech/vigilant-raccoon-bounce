@@ -17,7 +17,8 @@
 
 ## Developer Local
 - For local dev of the frontend: cd `frontend/marketing`; pnpm install && pnpm dev
-- For local tests: pip install -r requirements-dev.txt; pytest
+- For local tests: Python 3.12 required. Install Python 3.12 and ensure `python` and `pip` are on PATH, then run: `pip install -r requirements-dev.txt && pytest`.
+- Node & tooling: Use Node 20 and pnpm 8+ for frontend/backend tasks.
 
 ## Troubleshooting
 - If secrets are not present, pods will crash due to missing env vars. Verify ExternalSecrets logs.
