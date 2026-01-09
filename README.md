@@ -15,6 +15,13 @@ Quickstart (local dev):
 
 This is the initial consolidation checkpoint — many services are stubs or copies of originals; next steps add tests, integrate CI for deployments, and complete missing modules (external secrets, model registry, production TTS/ASR wiring).
 
+How to run locally (quick):
+
+- Install Python 3.12 and dependencies: `python -m pip install -r requirements-dev.txt`
+- Run unit tests: `pytest -q`
+- Start local stack (Postgres, Redis, agent, billing): `make compose` or `docker-compose -f docker-compose.dev.yml up --build`
+- Run integration tests: `make test-integration`
+
 ## Secrets & CI (when ready)
 
 - We do not store secrets in the repository. Use a secrets backend (AWS Secrets Manager or HashiCorp Vault) and ExternalSecrets to inject values into Kubernetes.
