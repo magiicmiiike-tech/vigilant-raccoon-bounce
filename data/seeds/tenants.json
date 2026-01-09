@@ -1,0 +1,8 @@
+[
+  {
+    "tenant_id": "tenant-demo-001",
+    "name": "Demo Tenant 1",
+    "region": "us-east-1",
+    "plan": "enterprise-trial"
+  }
+]

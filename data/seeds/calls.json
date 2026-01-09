@@ -1,0 +1,10 @@
+[
+  {
+    "call_id": "call-demo-0001",
+    "tenant_id": "tenant-demo-001",
+    "from": "+15555551234",
+    "to": "+15550100001",
+    "status": "completed",
+    "duration": 45
+  }
+]

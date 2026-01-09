@@ -1,0 +1,9 @@
+[
+  {
+    "user_id": "user-demo-01",
+    "tenant_id": "tenant-demo-001",
+    "name": "Jane Doe",
+    "email": "jane.doe@example.com",
+    "role": "admin"
+  }
+]
