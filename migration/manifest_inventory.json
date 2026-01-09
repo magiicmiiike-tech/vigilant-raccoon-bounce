@@ -1,0 +1,66 @@
+{
+  "generated_by": "assistant-manifest-collector",
+  "summary": {
+    "package_json_count": 56,
+    "requirements_count": 12,
+    "dockerfile_count": 24,
+    "workflows_count": 18
+  },
+  "package_jsons": [
+    "c:/dev/SaaS/vigilant-raccoon-bounce/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/internal/archive/dukat-voice-saas-backend/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/frontend/super-admin/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/frontend/user-portal/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/docs/sessions/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/frontend/admin-dashboard/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/telephony-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/tenant-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/webhook-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/notification-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/integration-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/shared/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/emergency-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/analytics-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/billing-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/auth-service/package.json",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/api-gateway/package.json",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/sdk/javascript/package.json",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-voice-saas/sdk/javascript/package.json",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-voice-saas/package.json",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/package.json",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/internal/archive/dukat-voice-saas-backend/package.json",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/docs/sessions/package.json",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/frontend/user-portal/package.json",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/frontend/marketing/package.json"
+  ],
+  "requirements": [
+    "c:/dev/SaaS/vigilant-raccoon-bounce/requirements.txt",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/requirements-dev.txt",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/agent/requirements.txt",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-voice-saas/agent/requirements.txt",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-voice-saas/telephony/accessibility/requirements.txt",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/requirements.txt",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/requirements-dev.txt"
+  ],
+  "dockerfiles": [
+    "c:/dev/SaaS/vigilant-raccoon-bounce/Dockerfile",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/Dockerfile.multi-stage",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/backend/auth-service/Dockerfile",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/agent/Dockerfile",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/Dockerfile.agent",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/Dockerfile",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/docker/Dockerfile.services",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/docker/Dockerfile.nginx",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/docker/Dockerfile.agent"
+  ],
+  "workflows": [
+    "c:/dev/SaaS/vigilant-raccoon-bounce/.github/workflows/gemini-dispatch.yml",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/.github/workflows/gemini-review.yml",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/.github/workflows/gemini-invoke.yml",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/.github/workflows/db-migrations-tests.yml",
+    "c:/dev/SaaS/vigilant-raccoon-bounce/.github/workflows/ci-enterprise.yml",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-voice-saas/.github/workflows/compliance-check.yml",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/.github/workflows/ci.yml",
+    "c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-consolidated/.github/workflows/ci-quick.yml"
+  ]
+}
