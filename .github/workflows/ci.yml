@@ -116,3 +116,35 @@ jobs:
           sudo apt-get install -y k6
       - name: Run k6 performance test
         run: k6 run sre/k6/voice-performance.js
+
+  package-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run pnpm audit
+        run: pnpm audit --audit-level=high || true
+
+  compliance-evidence:
+    runs-on: ubuntu-latest
+    needs: [python-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt || true
+      - name: Collect compliance evidence
+        run: python scripts/compliance/collect_evidence.py
+      - name: Upload evidence artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sos2-evidence
+          path: sre/evidence
