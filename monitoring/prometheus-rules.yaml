@@ -1,0 +1,20 @@
+groups:
+  - name: dukat-slo-rules
+    rules:
+      - alert: HighAgentErrorRate
+        expr: rate(http_requests_total{job="agent",status=~"5.."}[5m]) > 0.01
+        for: 5m
+        labels:
+          severity: page
+        annotations:
+          summary: "High 5xx error rate on agent service"
+          description: "{{ $labels.job }} is experiencing errors >1% over 5m"
+
+      - alert: HighAgentLatency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job="agent"}[5m])) by (le)) > 0.45
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "High p95 latency for agent"
+          description: "p95 latency is >450ms over 10m"

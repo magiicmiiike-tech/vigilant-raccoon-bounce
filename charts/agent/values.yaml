@@ -1,0 +1,20 @@
+replicaCount: 2
+image:
+  repository: dukat/agent
+  tag: latest
+service:
+  type: ClusterIP
+  port: 8000
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+livenessProbe:
+  path: /health
+  port: 8000
+readinessProbe:
+  path: /ready
+  port: 8000

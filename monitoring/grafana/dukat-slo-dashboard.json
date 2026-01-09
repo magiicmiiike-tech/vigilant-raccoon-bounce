@@ -1,0 +1,10 @@
+{
+  "title": "Dukat SLOs",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Agent p95 Latency",
+      "targets": [ { "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{job=\"agent\"}[5m])) by (le))" } ]
+    }
+  ]
+}
