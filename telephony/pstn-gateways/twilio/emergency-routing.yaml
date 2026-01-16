@@ -1,0 +1,7 @@
+emergency:
+  enabled: true
+  provider: twilio
+  location_validation: true
+  routing:
+    us: e911-us-endpoint
+    eu: e112-eu-endpoint

@@ -1,0 +1,17 @@
+# Dukat SIP Configuration (2026 Enterprise)
+
+sip:
+  domains:
+    - "sip.dukat-voice.com"
+    - "sip.tenant-*.dukat-voice.com"
+  ports:
+    udp: 5060
+    tcp: 5060
+    tls: 5061
+  srtp_profiles:
+    - "SRTP_AES_CM_128_HMAC_SHA1_80"
+  nat_handling:
+    rtp_proxy_address: "rtpengine.dukat-voice.internal"
+    media_relay_method: "rtpengine"
+  register_lifetime: 3600 # 1 hour
+  dialog_timeout: 300 # 5 minutes

@@ -1,0 +1,19 @@
+groups:
+- name: voice-quality-alerts
+  rules:
+  - alert: HighPacketLoss
+    expr: voice_packet_loss_percent > 5
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High Packet Loss on Call {{ $labels.call_id }}"
+      description: "Packet loss is {{ $value }}%, exceeding 5% threshold."
+  - alert: HighJitter
+    expr: voice_jitter_ms > 50
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High Jitter on Call {{ $labels.call_id }}"
+      description: "Jitter is {{ $value }}ms, exceeding 50ms threshold."

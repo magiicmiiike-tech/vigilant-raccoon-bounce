@@ -1,0 +1,13 @@
+# telephony/accessibility/tty_config.yaml
+rtt:
+  enabled: true
+  protocol: rfc4103  # For SIP text over RTP
+  data_channel: "rtt-text"  # WebRTC channel name
+tty:
+  tone_detection:
+    frequencies: [1400, 1800]  # Baudot tones
+    threshold: 0.8
+  conversion_service: "external-tty-decoder"  # Placeholder for integration
+compliance:
+  wcag: 2.2
+  section508: true

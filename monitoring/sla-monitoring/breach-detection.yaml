@@ -1,0 +1,11 @@
+sla_monitor:
+  target_uptime: 99.99
+  latency_slo: 500ms
+  error_rate_threshold: 0.01%
+  remediation:
+    type: "automatic_credit"
+    logic: |
+      if (monthly_uptime < 99.9) return 10%_credit
+      if (monthly_uptime < 99.0) return 25%_credit
+  alerting:
+    channels: ["fin-ops-slack", "pagerduty-high"]

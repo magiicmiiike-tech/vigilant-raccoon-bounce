@@ -1,0 +1,10 @@
+backups:
+  frequency: daily
+  retention: 30d
+  targets:
+    - postgres
+    - redis
+    - qdrant
+strategy: incremental
+cloud: aws-s3
+  bucket: dukat-backups

@@ -1,0 +1,34 @@
+name: CI Quick
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  quick-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run JS unit tests
+        run: pnpm -w -r test --silent
+
+  quick-python:
+    runs-on: ubuntu-latest
+    needs: quick-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Install Python deps
+        run: pip install -r agent/requirements.txt
+      - name: Run Python tests
+        run: pytest -q --maxfail=1

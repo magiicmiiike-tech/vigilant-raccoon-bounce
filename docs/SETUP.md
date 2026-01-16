@@ -19,6 +19,7 @@
 - For local dev of the frontend: cd `frontend/marketing`; pnpm install && pnpm dev
 - For local tests: Python 3.12 required. Install Python 3.12 and ensure `python` and `pip` are on PATH, then run: `pip install -r requirements-dev.txt && pytest`.
 - Node & tooling: Use Node 20 and pnpm 8+ for frontend/backend tasks.
+- Windows users: prefer WSL (Ubuntu) or Git Bash to avoid path and shell differences; run Node/pnpm and Python commands inside WSL for consistent behavior.
 
 ## Seeding & sample data ✅
 - Sample fixtures are available under `data/seeds/` (tenants, users, calls, Stripe & Twilio events).

@@ -1,0 +1,6 @@
+replicaCount: 1
+
+image:
+  repository: telephony-service
+  pullPolicy: IfNotPresent
+  tag: ""

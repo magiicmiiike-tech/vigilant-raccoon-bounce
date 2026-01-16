@@ -1,0 +1,93 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - feature/*
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: '.python-version'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pip install -r agent/requirements.txt
+
+      - name: Build frontend
+        run: |
+          cd frontend/user-portal
+          pnpm build
+          cd ../admin-dashboard
+          pnpm build
+
+      - name: Build backend services
+        run: |
+          cd backend/api-gateway
+          pnpm build
+
+      - name: Build Docker images
+        run: |
+          docker build -t ghcr.io/${{ github.repository }}/agent:latest -f agent/Dockerfile agent/
+          docker build -t ghcr.io/${{ github.repository }}/telephony-service:latest -f backend/telephony-service/Dockerfile backend/telephony-service/
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Docker images
+        if: github.ref == 'refs/heads/main'
+        run: |
+          docker push ghcr.io/${{ github.repository }}/agent:latest
+
+      - name: Build Helm charts
+        run: |
+          helm lint kubernetes/helm/dukat-voice/
+          helm package kubernetes/helm/dukat-voice/ --destination .helm-charts
+
+      - name: Archive build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: |
+            frontend/**/dist
+            backend/**/dist
+            .helm-charts/*.tgz
+
+      - name: Security scan on build
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'image'
+          image-ref: 'ghcr.io/${{ github.repository }}/agent:latest'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL,HIGH'

@@ -1,0 +1,8 @@
+mlflow:
+  tracking_uri: postgresql://mlflow_user:password@db:5432/mlflow_db
+  artifact_root: s3://mlflow-artifacts
+  experiment: voice_agents
+  run_name: production
+  tags:
+    version: 1.0.0
+    pinned: true

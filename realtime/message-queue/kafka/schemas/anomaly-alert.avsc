@@ -1,0 +1,15 @@
+{
+  "namespace": "io.dukat.security.v1",
+  "type": "record",
+  "name": "AnomalyAlert",
+  "fields": [
+    {"name": "alert_id", "type": "string"},
+    {"name": "tenant_id", "type": "string"},
+    {"name": "call_id", "type": "string"},
+    {"name": "severity", "type": {"type": "enum", "name": "Severity", "symbols": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]}},
+    {"name": "category", "type": {"type": "enum", "name": "AnomalyCategory", "symbols": ["VOICE_SPOOFING", "PROMPT_INJECTION", "TOLL_FRAUD", "PII_LEAK"]}},
+    {"name": "confidence_score", "type": "float"},
+    {"name": "metadata", "type": {"type": "map", "values": "string"}},
+    {"name": "timestamp", "type": "long", "logicalType": "timestamp-millis"}
+  ]
+}

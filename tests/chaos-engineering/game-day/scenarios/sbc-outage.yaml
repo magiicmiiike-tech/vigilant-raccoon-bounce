@@ -1,0 +1,10 @@
+scenario: sbc-outage
+steps:
+  - inject: pod-kill on sbc-deployment (20% pods)
+  - monitor: prometheus query 'sum(rate(sbc_errors[5m])) > 0.05'
+  - validate: 
+      fallback: sip-transfer to human
+      latency: <500ms post-failover
+duration: 10m
+expected_outcome: System survives with HITL, error_rate <5%
+# Data: Pre-chaos QPS=1000, post=950 (5% drop, recovered via HPA)

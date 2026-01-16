@@ -1,0 +1,8 @@
+tests:
+  - endpoint: /health
+    expected: 200 OK
+  - call_simulation: basic_voice_call
+    expected: response_time <500ms
+  - e911_test: route_to_psap
+    expected: success
+tools: cypress

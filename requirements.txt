@@ -1,0 +1,10 @@
+numpy
+livekit
+openai
+torch
+python-dotenv
+aiohttp
+google-api-python-client
+deepgram-sdk
+elevenlabs
+redis

@@ -1,0 +1,19 @@
+# Dispatcher sets for Dukat Voice SaaS SBC (Kamailio)
+# Format: setid destination flags priority attributes description
+# Flags: 0=active, 1=inactive, 2=probing, 4=trial (bitwise OR possible)
+# Attributes: e.g., "weight=50;duid=rtp1" for weighted/call-load algorithms
+# Probing: Kamailio pings with OPTIONS; inactive on failure
+
+# Set 1: RTPengine cluster (load balance media relaying - use algorithm 4=round-robin or 9=weight-based)
+1 sip:rtpengine-us-east-1.internal:22222 0 0 "weight=100;duid=rtp-us-east-1" RTPengine US-East-1 Node
+1 sip:rtpengine-us-east-2.internal:22222 0 0 "weight=100;duid=rtp-us-east-2" RTPengine US-East-2 Node
+1 sip:rtpengine-eu-west-1.internal:22222 0 0 "weight=80;duid=rtp-eu-west-1" RTPengine EU-West-1 Node (lower weight for geo-latency)
+1 sip:rtpengine-ap-southeast-1.internal:22222 0 0 "weight=60;duid=rtp-ap-se" RTPengine AP-Southeast-1 Node
+
+# Set 2: Media Server cluster (e.g., LiveKit/FreeSWITCH for WebRTC/SIP bridging - use algorithm 10=call-load)
+2 sip:media-server-1.internal:5060 0 0 "duid=media1" Media Server Node 1
+2 sip:media-server-2.internal:5060 0 0 "duid=media2" Media Server Node 2
+2 sip:media-server-3.internal:5060 0 0 "duid=media3" Media Server Node 3
+
+# Optional failover set (Set 3: Backup/edge media for emergency routing)
+3 sip:emergency-media-backup.internal:5060 0 10 "duid=emerg-backup" Emergency Media Backup (higher priority for failover)

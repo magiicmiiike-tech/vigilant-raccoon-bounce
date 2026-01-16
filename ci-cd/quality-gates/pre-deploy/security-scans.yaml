@@ -1,0 +1,7 @@
+scans:
+  - container: trivy
+  - code: snyk
+  - secrets: git-secrets
+  - compliance: custom_telecom_audit
+report: sarif
+threshold: no_critical

@@ -1,0 +1,4 @@
+tasks:
+  - init: |
+      pnpm install
+      cd agent && pip install -r requirements.txt

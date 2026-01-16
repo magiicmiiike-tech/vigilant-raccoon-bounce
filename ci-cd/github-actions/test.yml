@@ -1,0 +1,76 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: '.python-version'
+      - name: Install deps
+        run: |
+          pnpm install
+          pip install -r agent/requirements.txt
+      - name: Run Python unit tests
+        run: |
+          cd agent/tests
+          pytest test_agent_unit.py --cov=agent --cov-report=xml
+      - name: Run JS unit tests
+        run: |
+          cd frontend/user-portal
+          pnpm test --coverage
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml,frontend/user-portal/coverage/lcov.info
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: dukat_test
+        ports: ['5432:5432']
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup env
+        run: cp .env.test .env
+      - name: Run integration tests
+        run: |
+          cd agent/tests
+          pytest test_agent_integration.py
+          cd ../../tests/e2e
+          cypress run
+
+  load-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Locust load tests
+        run: |
+          cd tests/load
+          locust -f locustfile.py --headless -u 100 -r 10 --run-time 5m
+      - name: Run k6 load tests
+        uses: grafana/k6-action@v0.3.1
+        with:
+          cloud: true
+          token: ${{ secrets.K6_CLOUD_TOKEN }}
+          filename: tests/load/k6/call-load-test.js

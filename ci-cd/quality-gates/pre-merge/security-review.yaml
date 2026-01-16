@@ -1,0 +1,8 @@
+reviewers:
+  - security-team-lead
+checks:
+  - sbom_generation: true
+  - code_signing: verified
+  - dependency_review: no_high_vulns
+  - zero_trust: mtls_enforced
+fail_if: any_fail

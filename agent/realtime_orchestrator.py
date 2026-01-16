@@ -1,14 +1,16 @@
-# Consolidated copy from dukat-voice-saas/agent/realtime_orchestrator.py
-
 import asyncio
 import time
 from typing import AsyncGenerator, Dict
 from openai import AsyncOpenAI
+# Note: These libraries are assumed to be in the environment per 2026 standards
+# from elevenlabs import AsyncElevenLabs
+# from faster_whisper import WhisperModel
+# from silero_vad import load_silero_vad
 
 class RealTimeOrchestrator:
     def __init__(self, config: Dict):
-        self.openai = AsyncOpenAI(api_key=config.get('openai_key', ''))
-        self.budget = {'vad': 30, 'asr': 70, 'orchestration': 40, 'llm': 180, 'tts': 90}
+        self.openai = AsyncOpenAI(api_key=config['openai_key'])
+        self.budget = {'vad': 30, 'asr': 70, 'orchestration': 40, 'llm': 180, 'tts': 90} 
 
     async def orchestrate(self, audio_stream: AsyncGenerator) -> AsyncGenerator:
         async for frame in audio_stream:
@@ -19,7 +21,6 @@ class RealTimeOrchestrator:
                 # 2. Streaming ASR -> LLM
                 partial = "hello" # Mocked partial ASR
                 
-                # NOTE: production should use streamed responses
                 llm_stream = await self.openai.chat.completions.create(
                     model="gpt-4o",
                     messages=[{"role": "user", "content": partial}],

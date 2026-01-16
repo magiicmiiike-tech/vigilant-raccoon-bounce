@@ -1,0 +1,23 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_STAGING }}
+          aws-region: eu-west-1
+      - run: |
+          cd infrastructure/terraform/environments/staging
+          terraform apply -auto-approve
+      - run: argocd app sync dukat-voice-staging
+      - run: helm upgrade dukat-voice ... --namespace dukat-staging
+      - run: cypress run --env url=https://staging.dukat-voice.com

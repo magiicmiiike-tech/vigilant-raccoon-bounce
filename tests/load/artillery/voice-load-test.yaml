@@ -1,0 +1,41 @@
+config:
+  target: "https://api.dukat-voice.com"
+  phases:
+    - duration: 60
+      arrivalRate: 100  # Ramp to 100 arrivals/s
+      rampTo: 10000     # Peak at 10k concurrent
+    - duration: 300     # Hold 5min
+      arrivalRate: 10000
+  processor: "./artillery-processor.js"  # Custom JS for audio simulation
+  defaults:
+    headers:
+      Authorization: "Bearer fake-jwt-token"
+
+scenarios:
+  - name: "Voice Call Load"
+    flow:
+      - post:
+          url: "/api/voice/call/inbound"
+          json:
+            caller_id: "1234567890"
+            tenant_id: "tenant-1"
+            audio: "{{ generateAudioChunk() }}"  # Custom function for base64 audio
+          capture:
+            json: "$.call_id"
+            as: "callId"
+      - loop:
+          - post:
+              url: "/api/voice/stream/response"
+              json:
+                call_id: "{{ callId }}"
+                chunk: "{{ $loopCount }}"
+          count: 5  # 5 stream chunks
+      - think: 1  # Pause
+
+  - name: "Emergency Load"
+    weight: 5  # 5% of traffic
+    flow:
+      - post:
+          url: "/api/emergency/e911"
+          json:
+            location: "Buffalo, NY"

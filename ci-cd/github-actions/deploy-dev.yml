@@ -1,0 +1,41 @@
+name: Deploy to Development
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: development
+    permissions:
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_DEV }}
+          aws-region: us-east-1
+
+      - name: Deploy infrastructure with Terraform
+        run: |
+          cd infrastructure/terraform/environments/dev
+          terraform init -backend-config=backend.tf
+          terraform apply -auto-approve -var-file=terraform.tfvars
+
+      - name: Deploy with ArgoCD
+        run: |
+          argocd login ${{ secrets.ARGOCD_SERVER_DEV }} --username ${{ secrets.ARGOCD_USERNAME }} --password ${{ secrets.ARGOCD_PASSWORD }} --grpc-web
+          argocd app sync dukat-voice-dev --prune --force
+
+      - name: Helm upgrade
+        run: |
+          helm upgrade --install dukat-voice kubernetes/helm/dukat-voice/ --values kubernetes/helm/dukat-voice/values.yaml --namespace dukat-dev --kubeconfig ${{ secrets.KUBECONFIG_DEV }}
+
+      - name: Run post-deploy smoke tests
+        run: |
+          cd tests/e2e
+          cypress run --env url=https://dev.dukat-voice.com

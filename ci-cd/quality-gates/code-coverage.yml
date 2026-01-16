@@ -1,0 +1,10 @@
+thresholds:
+  branches: 90%
+  functions: 85%
+  lines: 90%
+  statements: 90%
+enforcement:
+  fail_if_below: true
+  tools:
+    - codecov
+    - coveralls

@@ -1,0 +1,10 @@
+scanners:
+  - trivy:
+      severity: [CRITICAL, HIGH]
+      ignore_unfixed: true
+  - snyk:
+      org: dukat-voice
+      severity: high
+  - sonarcloud:
+      quality_gate: pass
+fail_on: any_vuln

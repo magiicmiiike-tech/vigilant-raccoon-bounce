@@ -1,0 +1,10 @@
+benchmarks:
+  load:
+    users: 500
+    duration: 10m
+    success_rate: >99%
+  stress:
+    peak_load: 2000 users
+    no_crashes: true
+tools: [k6, artillery]
+environments: [staging]

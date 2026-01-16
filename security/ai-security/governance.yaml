@@ -1,0 +1,19 @@
+governance:
+  version: "2026.1"
+  ai_policy:
+    hallucination_threshold: 0.15
+    min_confidence_score: 0.85
+    max_tokens_per_response: 2048
+    enable_human_in_the_loop: true
+  compliance:
+    hipaa:
+      data_encryption: AES-256
+      audit_retention_years: 7
+      pii_scrubbing: enabled
+    gdpr:
+      right_to_forget: implemented
+      data_residency: EU
+  security:
+    prompt_firewall: active
+    red_team_frequency: weekly
+    tool_allowlist_enforcement: strict

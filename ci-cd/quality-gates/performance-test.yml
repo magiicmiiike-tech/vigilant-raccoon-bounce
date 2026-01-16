@@ -1,0 +1,14 @@
+benchmarks:
+  latency:
+    max: 500ms
+    component:
+      vad: 40ms
+      asr: 80ms
+      llm: 200ms
+  throughput:
+    calls_per_minute: 1000
+  error_rate: <0.1%
+tools:
+  - artillery
+  - locust
+  - k6

@@ -1,0 +1,19 @@
+name: Telecom Compliance Check
+
+on:
+  pull_request:
+    paths:
+      - 'telephony/**'
+      - 'legal/**'
+
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check FCC compliance
+        run: |
+          scripts/audit-security.sh --focus telecom
+      - name: Validate recording laws
+        run: |
+          python telephony/compliance/recording-laws/recording-law-tests.py

@@ -1,0 +1,54 @@
+// High-level dependency graph for dukat-consolidated (draft)
+// Nodes represent services, infra, SDKs, frontends, and third-party integrations
+// Edit and regenerate as we finalize mappings
+
+digraph dukat_consolidated {
+  rankdir=LR;
+  node [shape=box, style=filled, fillcolor="#f2f4f8"];
+
+  // Frontends
+  "frontend/user-portal" -> "backend/api-gateway";
+  "frontend/admin-dashboard" -> "backend/api-gateway";
+  "frontend/super-admin" -> "backend/api-gateway";
+
+  // Backends / Services
+  "backend/api-gateway" -> "backend/auth-service";
+  "backend/api-gateway" -> "backend/tenant-service";
+  "backend/api-gateway" -> "backend/integration-service";
+  "backend/telephony-service" -> "backend/telephony-adapter";
+  "backend/analytics-service" -> "postgresql";
+  "backend/billing-service" -> "stripe";
+
+  // Shared infra
+  "backend/*" -> "redis";
+  "backend/*" -> "postgresql";
+  "ml-models" -> "mlflow";
+  "ml-models" -> "s3/object-store";
+
+  // SDKs
+  "sdk/javascript" -> "backend/api-gateway";
+  "sdk/python" -> "backend/api-gateway";
+
+  // Integrations
+  "integrations/twilio" -> "telephony/psp";
+  "integrations/epic_ehr" -> "integrations/db";
+
+  // Security & secrets
+  "backend/*" -> "secrets-manager";
+  "kubernetes" -> "secrets-manager";
+
+  // Monitoring / Observability
+  "backend/*" -> "prometheus";
+  "backend/*" -> "sentry";
+
+  // Edge components
+  "realtime/webrtc" -> "livekit";
+
+  // Clusters and multi-region
+  "region:us-east-1" -> "kubernetes";
+  "region:eu-west-1" -> "kubernetes";
+
+  // Styling
+  node [shape=ellipse, fillcolor="#ffffff"];
+  "postgresql"; "redis"; "prometheus"; "sentry"; "mlflow"; "s3/object-store"; "secrets-manager";
+}

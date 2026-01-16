@@ -1,0 +1,20 @@
+# Dockerfile.services - Multi-stage build for Node.js Microservices
+FROM node:20-slim as builder
+
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# Copy all package.json files from services
+COPY backend/ ./backend/
+COPY shared/ ./shared/
+
+RUN npm install -g pnpm && pnpm install --frozen-lockfile
+
+# Build stage (example for a specific service, can be parameterized)
+RUN pnpm --filter @dukat/api-gateway build
+
+FROM node:20-slim
+WORKDIR /app
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/backend/api-gateway/dist ./dist
+
+CMD ["node", "dist/index.js"]

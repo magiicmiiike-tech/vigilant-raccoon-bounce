@@ -1,0 +1,18 @@
+name: Emergency System Test
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  e911-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run synthetic E911 tests
+        run: |
+          scripts/emergency-call-test.sh --env staging
+      - name: Audit E911 compliance
+        run: |
+          python telephony/emergency-services/e911/compliance-checklist.py

@@ -1,0 +1,20 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: network-delay
+spec:
+  action: delay
+  mode: all
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app: agent  # Target agent pods
+  delay:
+    latency: "100ms"  # Inject 100ms delay
+    correlation: "25"
+    jitter: "20ms"
+  duration: "5m"  # Run for 5min
+  scheduler:
+    cron: "@every 1h"  # Scheduled chaos
+# Chaos Data: Expect system to fallback to HITL if total latency >500ms, survival rate 99%

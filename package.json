@@ -1,10 +1,20 @@
 {
-  "name": "dukat-consolidated",
-  "version": "0.1.0",
+  "name": "dukat-voice-saas",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build-all": "turbo run build || echo 'Run per-package build'",
-    "test-all": "turbo run test || echo 'Run per-package test'",
-    "lint-all": "turbo run lint || echo 'Run per-package lint'"
+    "build-all": "turbo run build",
+    "test-all": "turbo run test",
+    "lint-all": "turbo run lint"
+  },
+  "packageManager": "pnpm@8.15.1",
+  "devDependencies": {
+    "turbo": "^1.10.12",
+    "lerna": "^7.0.0",
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2",
+    "jest": "^29.7.0",
+    "@types/node": "^20.11.24"
   }
 }

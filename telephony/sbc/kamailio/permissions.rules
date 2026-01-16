@@ -1,0 +1,6 @@
+# IP-based Permissions for Kamailio
+# Group 1: Internal Trusted Nodes (EKS Pods)
+1 10.0.0.0/16 0 # VPC Internal
+# Group 2: Trusted PSTN Gateways
+2 54.172.60.0/30 0 # Twilio US
+2 34.203.250.0/30 0 # Bandwidth US

@@ -1,5 +1,3 @@
-# Consolidated copy from dukat-voice-saas/agent/memory.py
-
 import uuid
 import time
 from typing import Dict, List
@@ -8,8 +6,8 @@ from redis import Redis
 
 class MemoryLayer:
     def __init__(self, config: Dict):
-        self.qdrant = QdrantClient(url=config.get('qdrant_url', 'http://localhost:6333'))
-        self.redis = Redis(host=config.get('redis_host', 'localhost'), port=config.get('redis_port', 6379))
+        self.qdrant = QdrantClient(url=config['qdrant_url'])
+        self.redis = Redis(host=config['redis_host'], port=config['redis_port'])
 
     def store_short_term(self, key: str, value: str):
         self.redis.setex(key, 300, value)  # 5min TTL

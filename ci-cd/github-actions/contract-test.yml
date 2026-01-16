@@ -1,0 +1,21 @@
+name: Contract Tests
+
+on:
+  pull_request:
+    paths:
+      - 'api-specs/**'
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Pact contract tests
+        run: |
+          cd tests/contract/pact
+          pact test consumer
+          pact test provider
+      - name: Validate OpenAPI
+        uses: openapi-library/validator-action@v1
+        with:
+          file: api-specs/openapi/auth-api.yaml

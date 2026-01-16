@@ -1,0 +1,25 @@
+name: Deploy to Production
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_PROD }}
+          aws-region: ap-southeast-1
+      - run: |
+          cd infrastructure/terraform/environments/production
+          terraform apply -auto-approve
+      - run: argocd app sync dukat-voice-prod --blue-green
+      - run: helm upgrade dukat-voice ... --namespace dukat-prod
+      - name: Canary release
+        run: |
+          kubectl rollout status deployment/dukat-voice-prod --timeout=10m
+      - run: cypress run --env url=https://prod.dukat-voice.com

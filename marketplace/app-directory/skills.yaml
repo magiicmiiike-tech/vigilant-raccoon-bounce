@@ -1,0 +1,20 @@
+skills:
+  - id: "skill_001"
+    name: "SalesforceSync"
+    description: "Automatically log call transcripts to Salesforce CRM"
+    tier: "business"
+    schema:
+      type: "object"
+      properties:
+        deal_id: { type: "string" }
+        summary: { type: "string" }
+  
+  - id: "skill_002"
+    name: "PatientScheduler"
+    description: "Connect to Epic/Cerner to book healthcare appointments"
+    tier: "enterprise"
+    schema:
+      type: "object"
+      properties:
+        patient_id: { type: "string" }
+        slot_iso: { type: "string" }

@@ -1,0 +1,13 @@
+{
+  "namespace": "io.dukat.voice.v1",
+  "type": "record",
+  "name": "CallEvent",
+  "fields": [
+    {"name": "call_id", "type": "string"},
+    {"name": "tenant_id", "type": "string"},
+    {"name": "event_type", "type": {"type": "enum", "name": "CallEventType", "symbols": ["STARTED", "ANSWERED", "INTENT_DETECTED", "INTERRUPTED", "ENDED"]}},
+    {"name": "timestamp", "type": "long", "logicalType": "timestamp-millis"},
+    {"name": "payload", "type": "string"},
+    {"name": "metadata", "type": {"type": "map", "values": "string"}}
+  ]
+}

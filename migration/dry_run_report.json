@@ -1,0 +1,348 @@
+{
+  "summary": {
+    "copied": 47,
+    "skipped": 2,
+    "errors": 0
+  },
+  "files": [
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\.github\\workflows\\ci-quick.yml",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "f4db6fbb03882312509feb40166f46967284ada2766100b25da96f8971d0ce89",
+      "actual_hash": "f4db6fbb03882312509feb40166f46967284ada2766100b25da96f8971d0ce89"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\.github\\workflows\\ci.yml",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "451fa21fbe91fa75780c58d24d460e5ef9b1d87fca290e23478f521b8b5f7f44",
+      "actual_hash": "451fa21fbe91fa75780c58d24d460e5ef9b1d87fca290e23478f521b8b5f7f44"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\Dockerfile",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "30259cca095603715721d28c5dc00fd04abb6e91c2f59983202e670e551cb388",
+      "actual_hash": "30259cca095603715721d28c5dc00fd04abb6e91c2f59983202e670e551cb388"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\Dockerfile.agent",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "c7d0a90ccff086b19e3b7dca21018ec5f1f239818118f16042b636c8fdcba58c",
+      "actual_hash": "c7d0a90ccff086b19e3b7dca21018ec5f1f239818118f16042b636c8fdcba58c"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\docker\\Dockerfile.agent",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "87087d0bcfacfad8a02fbdfd880f04a4c0a0a2264bb1e6cc658b9b1e2d6c64e6",
+      "actual_hash": "87087d0bcfacfad8a02fbdfd880f04a4c0a0a2264bb1e6cc658b9b1e2d6c64e6"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\docker\\Dockerfile.nginx",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "fefad645c49d5276ffa30d3b6fa2a726f5d9fca83bb64a024c9090903ca0be2b",
+      "actual_hash": "fefad645c49d5276ffa30d3b6fa2a726f5d9fca83bb64a024c9090903ca0be2b"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\docker\\Dockerfile.services",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "a2da0e79e6878a7936cb65d296ba85de038126f4531b770ab7f4a4b928d1f62c",
+      "actual_hash": "a2da0e79e6878a7936cb65d296ba85de038126f4531b770ab7f4a4b928d1f62c"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\docs\\sessions\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\docs\\sessions",
+      "status": "copied_and_verified",
+      "expected_hash": "b21860ffcba137a70a9b5c8117c80181172d655a98a99848e8beaec71b5238fc",
+      "actual_hash": "b21860ffcba137a70a9b5c8117c80181172d655a98a99848e8beaec71b5238fc"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\frontend\\marketing\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\frontend\\marketing",
+      "status": "copied_and_verified",
+      "expected_hash": "9bca404a832c012f3fef596d013b4da6726886d4504027e81a5a1f0d4b1b5d7f",
+      "actual_hash": "9bca404a832c012f3fef596d013b4da6726886d4504027e81a5a1f0d4b1b5d7f"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\frontend\\user-portal\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\frontend\\user-portal",
+      "status": "copied_and_verified",
+      "expected_hash": "f2ce96a79adf0176be0bcc1a3b5ee7d43f08414d500201c4ef47911a6cf80237",
+      "actual_hash": "f2ce96a79adf0176be0bcc1a3b5ee7d43f08414d500201c4ef47911a6cf80237"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\internal\\archive\\dukat-voice-saas-backend\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "e22ab14f260d0cc0f223c9fcc895c5d07d481ea99992c14fa1f688dc036a0cbe",
+      "actual_hash": "e22ab14f260d0cc0f223c9fcc895c5d07d481ea99992c14fa1f688dc036a0cbe"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "7208627df87301971cec7548a2a040ec3e9a456f116d8b3f76a09ce0b722b16f",
+      "actual_hash": "7208627df87301971cec7548a2a040ec3e9a456f116d8b3f76a09ce0b722b16f"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\requirements-dev.txt",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "64522c13be037540d34fe86e5d008080655666866615c0da0314e8a67d740de4",
+      "actual_hash": "64522c13be037540d34fe86e5d008080655666866615c0da0314e8a67d740de4"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\requirements.txt",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "8b96afe3512f0afe2eef12518589d0ce715bd80c8d65fa26d01697f2eef84870",
+      "actual_hash": "8b96afe3512f0afe2eef12518589d0ce715bd80c8d65fa26d01697f2eef84870"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\sdk\\javascript\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\sdk\\javascript",
+      "status": "copied_and_verified",
+      "expected_hash": "df09402a83a11eaf588b0a3dec29ca23b64c5e14a67fa057a65b828bfa811507",
+      "actual_hash": "df09402a83a11eaf588b0a3dec29ca23b64c5e14a67fa057a65b828bfa811507"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-voice-saas\\.github\\workflows\\compliance-check.yml",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "f101e8654e6272b336897832d87b3dbeeaa550bc60f2384fb07a9c541bfe4fb7",
+      "actual_hash": "f101e8654e6272b336897832d87b3dbeeaa550bc60f2384fb07a9c541bfe4fb7"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-voice-saas\\agent\\requirements.txt",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\agent\\requirements.txt",
+      "status": "copied_and_verified",
+      "expected_hash": "ba3927506fe26860771cc5ef6debd0ea6da7263f48477973bbf39a51245c283d",
+      "actual_hash": "ba3927506fe26860771cc5ef6debd0ea6da7263f48477973bbf39a51245c283d"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-voice-saas\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "85a5110f9222092aabe65467491720a5896badb8333d0997f13203033f47d461",
+      "actual_hash": "85a5110f9222092aabe65467491720a5896badb8333d0997f13203033f47d461"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-voice-saas\\sdk\\javascript\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\sdk\\javascript",
+      "status": "skipped_identical"
+    },
+    {
+      "source": "c:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-voice-saas\\telephony\\accessibility\\requirements.txt",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\telephony\\accessibility",
+      "status": "copied_and_verified",
+      "expected_hash": "4ba8e64dee142ec0b40263467335757b466221df0650970dfbbc7afebb37e77c",
+      "actual_hash": "4ba8e64dee142ec0b40263467335757b466221df0650970dfbbc7afebb37e77c"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\.github\\workflows\\ci-enterprise.yml",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "00c987422c1b08fbd389412cc783c57c0eda8700c48583d11640677867bf14b8",
+      "actual_hash": "00c987422c1b08fbd389412cc783c57c0eda8700c48583d11640677867bf14b8"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\.github\\workflows\\db-migrations-tests.yml",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "780ae139396c4dcba111f78a16739c991a755615a32fdcbe576556a892237766",
+      "actual_hash": "780ae139396c4dcba111f78a16739c991a755615a32fdcbe576556a892237766"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\.github\\workflows\\gemini-dispatch.yml",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "7d33244d3bf68acf37f5add71bab43a67d4ac402e5da8d2775cf4f99af05b560",
+      "actual_hash": "7d33244d3bf68acf37f5add71bab43a67d4ac402e5da8d2775cf4f99af05b560"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\.github\\workflows\\gemini-invoke.yml",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "3f2e98ae53afe0f216e77ddf932c799b381f010c688052dc01090f93a18a4c2b",
+      "actual_hash": "3f2e98ae53afe0f216e77ddf932c799b381f010c688052dc01090f93a18a4c2b"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\.github\\workflows\\gemini-review.yml",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "7b8d2c5b9cae766bcb1e4aa7d8157a3d0cbabb32b72a40e9eafcf913fd6a580f",
+      "actual_hash": "7b8d2c5b9cae766bcb1e4aa7d8157a3d0cbabb32b72a40e9eafcf913fd6a580f"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\Dockerfile",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "30259cca095603715721d28c5dc00fd04abb6e91c2f59983202e670e551cb388",
+      "actual_hash": "30259cca095603715721d28c5dc00fd04abb6e91c2f59983202e670e551cb388"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\Dockerfile.multi-stage",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "d64dee6d05bb5484231543806c725f06c154330fb205976d24cdc640dfddf645",
+      "actual_hash": "d64dee6d05bb5484231543806c725f06c154330fb205976d24cdc640dfddf645"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\agent\\Dockerfile",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\agent\\Dockerfile",
+      "status": "copied_and_verified",
+      "expected_hash": "bc99513047fdfa54e5fc7206022b431e5e75202be4962764015f544416874eb0",
+      "actual_hash": "bc99513047fdfa54e5fc7206022b431e5e75202be4962764015f544416874eb0"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\agent\\requirements.txt",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\agent\\requirements.txt",
+      "status": "copied_and_verified",
+      "expected_hash": "0131da89284dcfba906bd01c1d11d05d5ad321653f8b60bfefc2391dccb1157d",
+      "actual_hash": "0131da89284dcfba906bd01c1d11d05d5ad321653f8b60bfefc2391dccb1157d"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\analytics-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\analytics-service",
+      "status": "copied_and_verified",
+      "expected_hash": "c0f133801b942b9c6bdb8f3daa7ff2b3e858f3996f7f07a50efa28a54bfd806f",
+      "actual_hash": "c0f133801b942b9c6bdb8f3daa7ff2b3e858f3996f7f07a50efa28a54bfd806f"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\api-gateway\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\api-gateway",
+      "status": "copied_and_verified",
+      "expected_hash": "a1bf17de6a17bacfc061526092c4d44215c30dd958b949fffcc4c1b58ac11474",
+      "actual_hash": "a1bf17de6a17bacfc061526092c4d44215c30dd958b949fffcc4c1b58ac11474"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\auth-service\\Dockerfile",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\auth-service",
+      "status": "copied_and_verified",
+      "expected_hash": "d4ba1c5493a276ce9a9aa6785c10835430064937c5bc698c9bbe74326f9111c6",
+      "actual_hash": "d4ba1c5493a276ce9a9aa6785c10835430064937c5bc698c9bbe74326f9111c6"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\auth-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\auth-service",
+      "status": "copied_and_verified",
+      "expected_hash": "199a613b56c174ac61fa6e06998fedc254a9e8ed3c35c1223ab12d9976439231",
+      "actual_hash": "199a613b56c174ac61fa6e06998fedc254a9e8ed3c35c1223ab12d9976439231"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\billing-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\billing-service",
+      "status": "copied_and_verified",
+      "expected_hash": "66d61e3309f6f4753fd2000f2dc4090956e0468795944802f4f660f401a0b4df",
+      "actual_hash": "66d61e3309f6f4753fd2000f2dc4090956e0468795944802f4f660f401a0b4df"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\emergency-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\emergency-service",
+      "status": "copied_and_verified",
+      "expected_hash": "494cdf87c709562be9ca109f22177c66d1d64b9018edc2f4ae35d0489a5be9af",
+      "actual_hash": "494cdf87c709562be9ca109f22177c66d1d64b9018edc2f4ae35d0489a5be9af"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\integration-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\integration-service",
+      "status": "copied_and_verified",
+      "expected_hash": "d94cf46b2348fc35162cfa7a8da241fb8beaa752642a69ca508e2ed8f0664488",
+      "actual_hash": "d94cf46b2348fc35162cfa7a8da241fb8beaa752642a69ca508e2ed8f0664488"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\notification-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\notification-service",
+      "status": "copied_and_verified",
+      "expected_hash": "a9dea721c8e65a4ee66552d63915f175e5eecae0de75852fced6a5c77d1bc30f",
+      "actual_hash": "a9dea721c8e65a4ee66552d63915f175e5eecae0de75852fced6a5c77d1bc30f"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\shared\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\shared",
+      "status": "copied_and_verified",
+      "expected_hash": "ffb2582def008cc55eb42a9a4fa62ae34ffdda9f03539ce9feb0d626d52e1e61",
+      "actual_hash": "ffb2582def008cc55eb42a9a4fa62ae34ffdda9f03539ce9feb0d626d52e1e61"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\telephony-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\telephony-service",
+      "status": "copied_and_verified",
+      "expected_hash": "9fc8503e85e28cd2531717894bdb32c10f4c0709b3ff8b5fe3a0699a9fa90d8f",
+      "actual_hash": "9fc8503e85e28cd2531717894bdb32c10f4c0709b3ff8b5fe3a0699a9fa90d8f"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\tenant-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\tenant-service",
+      "status": "copied_and_verified",
+      "expected_hash": "e3d1d1136af0771ee92d362a24514a6e0f139bdc0630d70f84c09ebce33242e1",
+      "actual_hash": "e3d1d1136af0771ee92d362a24514a6e0f139bdc0630d70f84c09ebce33242e1"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\backend\\webhook-service\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\backend\\webhook-service",
+      "status": "copied_and_verified",
+      "expected_hash": "ab7229fa7d8a0c6adb7594e0898e9135a43b2c5f5368d22ba599d606b6d3bb25",
+      "actual_hash": "ab7229fa7d8a0c6adb7594e0898e9135a43b2c5f5368d22ba599d606b6d3bb25"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\docs\\sessions\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\docs\\sessions",
+      "status": "copied_and_verified",
+      "expected_hash": "c9f86f31db98029f28b2ad58448618ae88a00732bc088abe107256a3e1c6d52f",
+      "actual_hash": "c9f86f31db98029f28b2ad58448618ae88a00732bc088abe107256a3e1c6d52f"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\frontend\\admin-dashboard\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\frontend\\admin-dashboard",
+      "status": "copied_and_verified",
+      "expected_hash": "d346fc95f947220e818b3c86ce76884c734b2f52e1f147e086160cae250ebfa7",
+      "actual_hash": "d346fc95f947220e818b3c86ce76884c734b2f52e1f147e086160cae250ebfa7"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\frontend\\super-admin\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\frontend\\super-admin",
+      "status": "copied_and_verified",
+      "expected_hash": "7b5f9feee494b112d2ef6f523eb4b0af53bff1bc96da923e87d7e1937a579040",
+      "actual_hash": "7b5f9feee494b112d2ef6f523eb4b0af53bff1bc96da923e87d7e1937a579040"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\frontend\\user-portal\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\dukat-consolidated\\frontend\\user-portal",
+      "status": "skipped_identical"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\internal\\archive\\dukat-voice-saas-backend\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "0cea7cf45bf1ed36a8206e11433c311936779622a5d1d98562b7fa9dd903b986",
+      "actual_hash": "0cea7cf45bf1ed36a8206e11433c311936779622a5d1d98562b7fa9dd903b986"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\package.json",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "7389a10116ffbc6273afcfcce762b1f0a923da542d6bdd0177d1572aa4f66b5b",
+      "actual_hash": "7389a10116ffbc6273afcfcce762b1f0a923da542d6bdd0177d1572aa4f66b5b"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\requirements-dev.txt",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "bdbf83e5dfb3cbae9cf4820003ac48f467fbc0f687cd8643c4fe5de3dc70410c",
+      "actual_hash": "bdbf83e5dfb3cbae9cf4820003ac48f467fbc0f687cd8643c4fe5de3dc70410c"
+    },
+    {
+      "source": "c:\\dev\\SaaS\\vigilant-raccoon-bounce\\requirements.txt",
+      "target": "C:\\Users\\Pooya\\OneDrive\\Desktop\\ai-voiceagentic\\sa1\\dukat-consolidated\\others",
+      "status": "copied_and_verified",
+      "expected_hash": "b423e9ecfb5daf037d9de97e048b7f3c9a43afed32979817591160b0e7e9b6ec",
+      "actual_hash": "b423e9ecfb5daf037d9de97e048b7f3c9a43afed32979817591160b0e7e9b6ec"
+    }
+  ]
+}

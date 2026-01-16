@@ -1,0 +1,19 @@
+groups:
+- name: failure-alerts
+  rules:
+  - alert: HighLatency
+    expr: histogram_quantile(0.95, sum(rate(otel_span_duration_ms[5m]))) > 500
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Latency >500ms (instance {{ $labels.instance }})"
+      description: "Fallback to mini-model or HITL. Value: {{ $value }}ms"
+  - alert: LLMOutage
+    expr: rate(llm_errors_total[5m]) > 0.01
+    for: 2m
+    labels:
+      severity: page
+    annotations:
+      summary: "LLM failure rate >1%"
+      description: "Switch to rule-based agent. Affected: {{ $value }}%"

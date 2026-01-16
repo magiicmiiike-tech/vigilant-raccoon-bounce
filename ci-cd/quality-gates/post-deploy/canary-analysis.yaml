@@ -1,0 +1,8 @@
+canary:
+  traffic_split: 5% new / 95% old
+  duration: 30m
+  metrics:
+    error_rate: <0.05%
+    latency_p95: <600ms
+rollback_if: fail
+tools: istio / argocd

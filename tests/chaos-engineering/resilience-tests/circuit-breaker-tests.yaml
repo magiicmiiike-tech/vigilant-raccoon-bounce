@@ -1,0 +1,18 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: DestinationRule
+metadata:
+  name: circuit-breaker
+spec:
+  host: agent-service
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        maxConnections: 100
+    outlierDetection:
+      consecutive5xxErrors: 3
+      interval: 10s
+      baseEjectionTime: 30s
+    loadBalancer:
+      simple: ROUND_ROBIN
+# Resilience Data: Timeout 500ms, retry 2x, eject outliers >3 errors
+# Test: Inject failures, ensure traffic shifts to healthy pods

@@ -26,8 +26,7 @@ Security & Compliance
 Rollout strategy
 
 - Use ArgoCD automated sync with canary releases via a progressive deployment tool (Flagger or Argo Rollouts)
-- Start with a single region then enable multi-region with traffic routing and data replication for stateful services
-
+- Start with a single region then enable multi-region with a traffic routing and data replication for stateful services
 
 Notes
 

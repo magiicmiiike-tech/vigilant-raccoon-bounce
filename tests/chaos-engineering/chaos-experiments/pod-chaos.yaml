@@ -1,0 +1,17 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: pod-kill
+spec:
+  action: pod-kill
+  mode: one  # Kill one pod at a time
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app: sbc  # Target SBC for telephony failure
+  gracePeriod: 0
+  duration: "30s"
+  scheduler:
+    cron: "@daily"
+# Chaos Data: Monitor failover to secondary SBC, RTO <1min, test E911 routing

@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: dukat_admin
+      POSTGRES_PASSWORD: dukat_password
+      POSTGRES_DB: dukat_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /etc/livekit.yaml
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+    volumes:
+      - ../config/livekit.yaml:/etc/livekit.yaml
+
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.services
+    environment:
+      PORT: 3000
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+
+  voice-agent:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.agent
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      LIVEKIT_URL: ws://livekit:7880
+    depends_on:
+      - livekit
+      - qdrant
+
+volumes:
+  postgres_data:

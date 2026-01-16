@@ -1,0 +1,22 @@
+name: Performance Tests
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  pull_request:
+    types: [labeled]
+
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Artillery perf tests
+        run: |
+          cd tests/load/artillery
+          artillery run voice-load-test.yaml --output perf-report.json
+      - name: Upload perf report
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-report
+          path: perf-report.json

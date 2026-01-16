@@ -1,0 +1,13 @@
+biometrics:
+  engine: "titan-voice-auth-2026"
+  features:
+    - spectral_centroid_matching
+    - pitch_stability_check
+    - prosody_analysis
+  security:
+    antispoofing:
+      enabled: true
+      model: "neural-liveness-v4"
+      threshold: 0.98  # Require 98% confidence for banking transactions
+    replay_attack_detection:
+      method: "ultrasonic_watermark_check"

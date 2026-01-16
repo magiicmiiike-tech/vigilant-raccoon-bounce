@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: Dukat Security & Guardrails API
+  version: 1.0.0
+  description: Real-time security enforcement for AI Voice Agents.
+paths:
+  /v1/firewall/validate:
+    post:
+      summary: Validate a prompt before LLM processing
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                prompt: { type: string }
+                tenant_id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Safe prompt
+        '403':
+          description: Malicious content detected
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

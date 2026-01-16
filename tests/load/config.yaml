@@ -1,0 +1,18 @@
+load_test_config:
+  max_concurrent_calls: 10000
+  ramp_up_duration: 60s
+  hold_duration: 600s
+  tools:
+    - locust: { workers: 10, hatch_rate: 100 }
+    - k6: { vus: 10000, iterations: unlimited }
+    - artillery: { workers: 20 }
+  benchmarks:
+    latency: { target: 500ms, fallback: HITL at >450ms }
+    error_rate: 0.001
+    qps_per_pod: 1000
+    autoscaling_triggers:
+      cpu: 70%
+      queue_length: 100
+  monitoring:
+    prometheus_scrape_interval: 15s
+    grafana_dashboard: "voice-load-dashboard.json"

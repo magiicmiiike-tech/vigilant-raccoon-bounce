@@ -1,0 +1,37 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: data-retention
+  namespace: dukat-voice
+spec:
+  schedule: "0 2 * * *"  # Daily at 2 AM UTC
+  concurrencyPolicy: Forbid # Prevent concurrent runs
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: retention-job
+            image: dukat/data-retention-script:latest # This image needs to be built from scripts/data_retention.py
+            command: ["python", "/app/data_retention.py"]
+            env:
+              - name: RETENTION_DAYS
+                value: "2555" # 7 years
+              - name: POSTGRES_URI
+                valueFrom:
+                  secretKeyRef:
+                    name: postgres-secrets
+                    key: uri
+              - name: QDRANT_HOST
+                value: "qdrant.vector-db.svc.cluster.local"
+              - name: QDRANT_PORT
+                value: "6333"
+            # Security context for minimal privileges
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              runAsNonRoot: true
+              runAsUser: 1000

@@ -1,0 +1,17 @@
+source_path,target_path,action,notes
+"c:/dev/SaaS/vigilant-raccoon-bounce/backend/auth-service","dukat-consolidated/backend/auth-service","copy_dir","service: auth, include Dockerfile, src, tests, package.json"
+"c:/dev/SaaS/vigilant-raccoon-bounce/backend/tenant-service","dukat-consolidated/backend/tenant-service","copy_dir","service: tenant"
+"c:/dev/SaaS/vigilant-raccoon-bounce/backend/telephony-service","dukat-consolidated/backend/telephony-service","copy_dir","service: telephony, includes kamailio configs"
+"c:/dev/SaaS/vigilant-raccoon-bounce/frontend/user-portal","dukat-consolidated/frontend/user-portal","copy_dir","frontend SPA; preserve build scripts and environment files"
+"c:/dev/SaaS/vigilant-raccoon-bounce/sdks/javascript","dukat-consolidated/sdk/javascript","copy_dir","npm package; run npm audit post-migration"
+"c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-voice-saas/ml-models","dukat-consolidated/ml-models","copy_dir","includes training pipelines and MLFlow configs"
+"c:/Users/Pooya/OneDrive/Desktop/ai-voiceagentic/sa1/dukat-voice-saas/telephony/sbc/kamailio","dukat-consolidated/telephony/sbc/kamailio","copy_dir","preserve configs and dispatcher lists"
+"c:/dev/SaaS/vigilant-raccoon-bounce/.github/workflows","dukat-consolidated/.github/workflows","copy_dir","merge CI workflow artifacts; dedupe similar workflows"
+"c:/dev/SaaS/vigilant-raccoon-bounce/infrastructure/terraform","dukat-consolidated/infrastructure/terraform","copy_dir","preserve modules (secrets, k8s), note provider=aws"
+"c:/dev/SaaS/vigilant-raccoon-bounce/tests","dukat-consolidated/tests","merge_dir","merge test suites; ensure unique names and coverage thresholds"
+"c:/dev/SaaS/vigilant-raccoon-bounce/docs","dukat-consolidated/docs","copy_dir","combine runbooks and compliance docs"
+"c:/dev/SaaS/vigilant-raccoon-bounce/agent","dukat-consolidated/agent","copy_dir","agent code (python) - ensure requirements and entrypoints are preserved"
+"<placeholder_mobile_ios>","dukat-consolidated/mobile/ios","create_scaffold","No iOS app found; will scaffold a Swift app meeting App Store requirements"
+"<placeholder_mobile_android>","dukat-consolidated/mobile/android","create_scaffold","No Android app found; will scaffold Kotlin app meeting Play Store requirements"
+
+# NOTE: This is a draft—scripts will expand per-file mappings and compute checksums.
